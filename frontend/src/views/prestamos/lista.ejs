@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Biblioteca | Préstamos</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+<%- include('../partials/navbar') %>
+
+<main>
+    <% if (error) { %>
+        <div class="alerta"><%= error %></div>
+    <% } %>
+
+    <div class="panel">
+        <div class="acciones">
+            <h2 style="border: none; margin: 0;">Préstamos</h2>
+            <a class="btn btn-primario" href="/prestamos/nuevo">+ Nuevo préstamo</a>
+        </div>
+
+        <% if (prestamos.length > 0) { %>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Libro</th>
+                <th>Prestatario</th>
+                <th>Fecha préstamo</th>
+                <th>Fecha devolución</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <% prestamos.forEach(prestamo => { %>
+                <tr>
+                    <td><%= prestamo.id %></td>
+                    <td><%= prestamo.libroTitulo %></td>
+                    <td><%= prestamo.prestatario %></td>
+                    <td><%= prestamo.fechaPrestamo %></td>
+                    <td><%= prestamo.fechaDevolucion || '—' %></td>
+                    <td>
+                        <% if (prestamo.devuelto) { %>
+                            <span class="badge badge-exito">Devuelto</span>
+                        <% } else { %>
+                            <span class="badge badge-peligro">Pendiente</span>
+                        <% } %>
+                    </td>
+                    <td class="acciones-fila">
+                        <% if (!prestamo.devuelto) { %>
+                            <a class="btn btn-exito" href="/prestamos/devolver/<%= prestamo.id %>">Marcar devuelto</a>
+                        <% } %>
+                        <a class="btn btn-peligro" href="/prestamos/eliminar/<%= prestamo.id %>"
+                           onclick="return confirm('¿Eliminar este préstamo?');">Eliminar</a>
+                    </td>
+                </tr>
+            <% }) %>
+            </tbody>
+        </table>
+        <% } else { %>
+        <div class="vacio">No hay préstamos registrados todavía.</div>
+        <% } %>
+    </div>
+</main>
+
+<footer>Sistema académico de Biblioteca &mdash; Node.js + Spring Boot + MySQL + Docker</footer>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Biblioteca | Libros</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+<%- include('../partials/navbar') %>
+
+<main>
+    <% if (error) { %>
+        <div class="alerta"><%= error %></div>
+    <% } %>
+
+    <div class="panel">
+        <div class="acciones">
+            <h2 style="border: none; margin: 0;">Catálogo de libros</h2>
+            <a class="btn btn-primario" href="/libros/nuevo">+ Nuevo libro</a>
+        </div>
+
+        <% if (libros.length > 0) { %>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>ISBN</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <% libros.forEach(libro => { %>
+                <tr>
+                    <td><%= libro.id %></td>
+                    <td><%= libro.titulo %></td>
+                    <td><%= libro.autor %></td>
+                    <td><%= libro.isbn || '' %></td>
+                    <td>
+                        <% if (libro.disponible) { %>
+                            <span class="badge badge-exito">Disponible</span>
+                        <% } else { %>
+                            <span class="badge badge-peligro">Prestado</span>
+                        <% } %>
+                    </td>
+                    <td class="acciones-fila">
+                        <a class="btn btn-secundario" href="/libros/editar/<%= libro.id %>">Editar</a>
+                        <a class="btn btn-peligro" href="/libros/eliminar/<%= libro.id %>"
+                           onclick="return confirm('¿Eliminar este libro?');">Eliminar</a>
+                    </td>
+                </tr>
+            <% }) %>
+            </tbody>
+        </table>
+        <% } else { %>
+        <div class="vacio">No hay libros registrados todavía. ¡Agrega el primero!</div>
+        <% } %>
+    </div>
+</main>
+
+<footer>Sistema académico de Biblioteca &mdash; Node.js + Spring Boot + MySQL + Docker</footer>
+
+</body>
+</html>
